@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <title>Films - Cinema App</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body>
+  <!-- Header -->
+  <div th:replace="~{fragments/header :: header}"></div>
+
+  <div class="container mt-4">
+    <h2>Films</h2>
+
+    <!-- Vérifie si la liste est vide -->
+    <div th:if="${#lists.isEmpty(films)}">
+      <p>Aucun film disponible pour le moment.</p>
+    </div>
+
+    <!-- Table des films -->
+    <table class="table table-striped" th:if="${!#lists.isEmpty(films)}">
+      <thead>
+        <tr>
+          <th>Titre</th>
+          <th>Réalisateur</th>
+          <th>Durée</th>
+          <th>Genre</th>
+        </tr>
+      </thead>
+      <tbody>
+       <tr th:each="film : ${films}">
+    <td th:text="${film.titre}">Titre du film</td>
+    <td th:text="${film.description}">Description</td>
+    <td th:text="${film.dureeMinutes} + ' min'">Durée</td>
+    <td th:text="${film.dateSortie}">Date de sortie</td>
+</tr>
+
+      </tbody>
+    </table>
+  </div>
+
+  <!-- Footer -->
+  <div th:replace="~{fragments/footer :: footer}"></div>
+</body>
+</html>
